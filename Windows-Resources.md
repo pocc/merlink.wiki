@@ -64,6 +64,7 @@ value after the equal sign
 * If a value says "If key is present", that means that you can omit the key or ONLY use key=value
 
 ### REQUIRED for L2TP + PAP
+```
 2.2.2.1 RRAS entry section name : MUST be at least one char in length and enclosed in square brackes (e.g. [RRAS entry])
 2.2.2.2.3 Type=2  # 2 = VPN connection
 2.2.2.2.8 DialParamsUID=<1+ number>  # Required for remember-credential. Number used here is tied to saved credentials
@@ -75,12 +76,13 @@ value after the equal sign
 2.2.2.2.98 Device=WAN Miniport (L2TP)
 2.2.2.2.100 DEVICE=vpn
 2.2.2.2.108 PhoneNumber=<Firewall IP>
+```
 
 ### REQUIRED to NOT have settings
 AuthRestrictions=8  # This must be 8 if it's set (PAP). If it's not included, the VPN connection can negotiate for any protocol
 
 ### OPTIONAL
-2.2.2.2.1 Encoding= 
+```2.2.2.2.1 Encoding= 
 	0: RRAS entry is 8-bit ASCII
 	1: RRAS entry is UTF-8 
 2.2.2.2.2 PBVersion=
@@ -162,8 +164,10 @@ AuthRestrictions=8  # This must be 8 if it's set (PAP). If it's not included, th
 2.2.2.2.125 EnableCompression
 2.2.2.2.126 ChannelAggregation
 2.2.2.2.127 Proprietary
+```
 
 ### IGNORED BY RRAS IF PRESENT
+```
 2.2.2.2.4 Autologon
 2.2.2.2.5 UseRasCredentials
 2.2.2.2.6 LowDateTime
@@ -203,13 +207,17 @@ AuthRestrictions=8  # This must be 8 if it's set (PAP). If it's not included, th
 2.2.2.2.114 FriendlyName
 2.2.2.2.115 LastSelectedPhone
 2.2.2.2.122 MdmProtocol
+```
 
 ### MS is wrong that these MUST be ignored (they are actually used by powershell for the split-tunnel flag)
+```
 2.2.2.2.60 IpPrioritizeRemote
 2.2.2.2.81 Ipv6PrioritizeRemote
 NumRoutes, Routes are missing for when adding routes to interface
+```
 
 ## Minimum rasphone.pbk required to create L2TP + PAP
+```
 <Make sure to add preshared key after creating it>
 [test-connection]
 Type=2
@@ -222,3 +230,4 @@ Port=VPN2-0
 Device=WAN Miniport (L2TP)
 DEVICE=vpn
 PhoneNumber=<choose IP>
+```
