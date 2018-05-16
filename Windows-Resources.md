@@ -79,7 +79,9 @@ value after the equal sign
 ```
 
 ### REQUIRED to NOT have settings
+```
 AuthRestrictions=8  # This must be 8 if it's set (PAP). If it's not included, the VPN connection can negotiate for any protocol
+```
 
 ### OPTIONAL
 ```2.2.2.2.1 Encoding= 
